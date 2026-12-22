@@ -14,6 +14,12 @@ Ejemplos:
 
 Puedes pedir un análisis rápido, estándar o profundo. La verificación externa depende de las herramientas y permisos disponibles. El análisis requiere criterio humano y no garantiza que sus conclusiones sean correctas.
 
+## Idiomas · Languages · Langues
+
+- **Español:** predeterminado.
+- **English:** `/auditor-filosofico:auditar idioma=en` followed by your request. Machine-translated labels, not human-reviewed.
+- **Français :** `/auditor-filosofico:auditar idioma=fr` suivi de ta demande. Étiquettes traduites automatiquement, non révisées par une personne.
+
 ## Privacidad
 
 [Privacy — Política de privacidad y tratamiento de datos](https://github.com/novanoticia/auditor-filosofico/blob/main/plugins/claude/auditor-filosofico/PRIVACY.md).
