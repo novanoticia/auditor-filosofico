@@ -2,8 +2,9 @@
 
 Resumen por versión. El detalle de cada una está en sus notas de publicación.
 
-## Sin publicar
+## 0.3.0 — 2026-12-22
 
+- [Notas de la versión](docs/releases/v0.3.0.md).
 - Etiquetas del método en inglés y francés con `idioma=en` o `idioma=fr` en la primera línea, incluidas en las skills, los plugins, los prompts y los ZIP. Sin la marca, se mantiene la regla anterior: español por defecto y cambio al idioma solicitado.
 - Las traducciones son `borrador-ia`: ninguna persona las ha revisado ni se han ejecutado auditorías con un modelo usando la marca.
 - Pruebas de coherencia de las traducciones, `SECURITY.md` y este registro.
