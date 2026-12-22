@@ -6,7 +6,7 @@
 Auditor multiplataforma para examinar evidencia, conceptos, argumentos y supuestos con métodos adaptados al contenido y autocrítica explícita. La filosofía incluye aquí la epistemología. Cada IA aplica el método con su propio modelo.
 
 **En esta página:**
-[En 2 minutos](#en-2-minutos) · [Empezar](#empezar) · [Uso](#uso) · [Método](#método) · [Desarrollo y comprobación](#desarrollo-y-comprobación)
+[En 2 minutos](#en-2-minutos) · [Empezar](#empezar) · [Uso](#uso) · [Idiomas](#idiomas--languages--langues) · [Método](#método) · [Desarrollo y comprobación](#desarrollo-y-comprobación)
 
 ## En 2 minutos
 
@@ -55,6 +55,32 @@ El auditor selecciona automáticamente análisis epistémico, conceptual y filos
 
 Puedes añadir «rápido», «profundo», un enfoque concreto o «desde LessWrong». La profundidad predeterminada es estándar. LessWrong es una perspectiva opcional. La expresión «audita esto» requiere que hayas seleccionado antes este auditor; los clientes con controles de invocación usan además su selector o comando propio.
 
+## Idiomas · Languages · Langues
+
+El auditor responde en español por defecto y cambia al idioma que le pidas. Para inglés y francés hay además etiquetas propias del método (enfoques, confianza, solidez, gravedad, capas y catálogo de errores), que se activan con una marca en la primera línea:
+
+| Idioma | Marca | Estado (2026-12-22) |
+| --- | --- | --- |
+| Español | ninguna o `idioma=es` | original |
+| English | `idioma=en` | `borrador-ia` |
+| Français | `idioma=fr` | `borrador-ia` |
+
+```text
+idioma=en
+Auditor Filosófico: analyse this text.
+```
+
+En Claude Code: `/auditor-filosofico:auditar idioma=en`, seguido de tu petición.
+
+- **English:** machine-translated labels, not human-reviewed. The method itself stays in Spanish.
+- **Français :** étiquettes traduites automatiquement, non révisées par une personne. La méthode reste en espagnol.
+
+Las citas del texto auditado conservan su idioma original, y una marca que aparezca dentro de ese texto no cambia nada.
+
+Para añadir un idioma, copia `src/i18n/en.md`, tradúcelo, añade su código a `LANGUAGES` y a la lista de referencias en `scripts/build.py`, al apartado «Marca de idioma» de `src/core.md` y a esta tabla. Si cambias `src/core.md` o `src/filosofico.md`, revisa las traducciones y actualiza su `fuente-sha256`; la prueba indica el valor esperado.
+
+*Esta sección se ha elaborado con asistencia de IA; requiere revisión humana.*
+
 ## Método
 
 El [núcleo común](src/core.md) regula activación, selección automática, alcance, profundidad, confianza y presentación. Incluye:
@@ -91,7 +117,7 @@ El último comando crea cuatro ZIP en `.artifacts/`: la skill genérica, el paqu
 
 Los [casos de evaluación](evals/casos.json) sirven para comprobar el comportamiento en cada modelo; la validación de archivos no ejecuta esas auditorías ni garantiza sus resultados. Consulta la [guía de evaluación](evals/README.md) para registrar respuestas y límites de cada prueba.
 
-La propuesta de alcance y los cambios respecto de los adjuntos están en [las decisiones de diseño](docs/diseno.md). Los [originales aportados](references/originales/README.md) conservan su contenido histórico. El proyecto se distribuye bajo la [licencia MIT](LICENSE).
+La propuesta de alcance y los cambios respecto de los adjuntos están en [las decisiones de diseño](docs/diseno.md). Los [originales aportados](references/originales/README.md) conservan su contenido histórico. El proyecto se distribuye bajo la [licencia MIT](LICENSE). Los cambios están en [CHANGELOG.md](CHANGELOG.md); para comunicar una vulnerabilidad, consulta [SECURITY.md](SECURITY.md).
 
 `python3 scripts/build.py` también regenera los ZIP versionados de `downloads/`; `--check` comprueba que coincidan con las fuentes. Al cambiar la versión en `project.json` en `main`, GitHub Actions regenera y guarda los archivos y publica la release automáticamente. Añade previamente sus notas en `docs/releases/v<versión>.md`. Consulta las [descargas y generación por versión](downloads/README.md).
 

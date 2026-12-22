@@ -51,6 +51,8 @@ class WebSkillPackages(unittest.TestCase):
                     for name in ("core", *build.MODULES):
                         self.assertIn((source_root / f"src/{name}.md").read_text().strip(), text)
                     self.assertIn((source_root / f"src/adapters/{platform}.md").read_text().strip(), text)
+                    for code in build.LANGUAGES:
+                        self.assertIn((source_root / f"src/i18n/{code}.md").read_text(encoding="utf-8").strip(), text)
                     self.assertNotIn("references/", text)
                     # Rebuilding must produce the same downloadable artifact.
                     first = archive_path.read_bytes()

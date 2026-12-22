@@ -12,6 +12,7 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = ("epistemico", "filosofico", "lesswrong")
 WEB_ADAPTERS = ("le-chat", "perplexity")
+LANGUAGES = ("en", "fr")
 
 
 def json_text(value):
@@ -42,6 +43,10 @@ def render():
         name: (ROOT / f"src/{name}.md").read_text(encoding="utf-8").strip()
         for name in MODULES
     }
+    languages = {
+        code: (ROOT / f"src/i18n/{code}.md").read_text(encoding="utf-8").strip()
+        for code in LANGUAGES
+    }
     license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
     description = (
         "Utiliza el Auditor Filosófico cuando el usuario lo invoque por su nombre "
@@ -58,7 +63,10 @@ def render():
         "conceptos, interpretación, valores y tradiciones filosóficas.\n"
         "- En contenido combinado, lee ambos módulos.\n"
         "- [Perspectiva LessWrong](references/lesswrong.md), únicamente si "
-        "el usuario la solicita.\n\n"
+        "el usuario la solicita.\n"
+        "- Texto de idioma [inglés](references/i18n/en.md) o "
+        "[francés](references/i18n/fr.md), únicamente con la marca "
+        "`idioma=en` o `idioma=fr`.\n\n"
         "Si una referencia no es accesible, indica qué parte del método no "
         "puedes aplicar; no inventes su contenido.\n\n"
     )
@@ -100,6 +108,8 @@ def render():
         outputs[f"{root}/LICENSE"] = license_text
         for name, text in modules.items():
             outputs[f"{root}/references/{name}.md"] = text + "\n"
+        for code, text in languages.items():
+            outputs[f"{root}/references/i18n/{code}.md"] = text + "\n"
 
     interface = (
         "interface:\n"
@@ -137,7 +147,7 @@ def render():
     outputs["prompts/auditor-filosofico.md"] = (
         "<!-- Generado por scripts/build.py. Edita src/ para cambiar el método. -->\n\n"
         + core + "\n\n---\n\n"
-        + "\n\n---\n\n".join(modules[name] for name in MODULES) + "\n"
+        + "\n\n---\n\n".join([*modules.values(), *languages.values()]) + "\n"
     )
     outputs["prompts/instrucciones-breves.md"] = (
         "Aplica el método completo del archivo adjunto auditor-filosofico.md "
